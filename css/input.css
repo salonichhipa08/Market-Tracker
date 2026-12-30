@@ -1,0 +1,27 @@
+
+@import "tailwindcss";
+
+@layer components {
+
+    .nav-link:hover,
+    .nav-link.active {
+        @apply bg-[#8b7cff]/15 text-[#8b7cff];
+    }
+
+    .chart-range:hover {
+        @apply border-[#6366f1] text-white;
+    }
+
+    .chart-range.active {
+        @apply border-[#6366f1] bg-[#6366f1] text-white;
+    }
+
+    #sevenDayChange.positive {
+        @apply text-[#22c55e];
+    }
+
+    #sevenDayChange.negative {
+        @apply text-[#ef4444];
+    }
+
+}

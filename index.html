@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Track live cryptocurrency prices, market trends and your favorite coins.">
+
+    <title>Marketly | Crypto Market Tracker</title>
+
+    <link rel="stylesheet" href="css/tailwind.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="m-0 bg-[#0b0e14] font-[Arial,Helvetica,sans-serif] text-[#f1f3f8]">
+
+    <div class="flex min-h-screen flex-col min-[701px]:flex-row">
+
+        <aside class="flex w-full shrink-0 flex-col border-r border-[#252c38] bg-[#10141d] p-[15px_20px] min-[701px]:w-[245px] min-[701px]:p-[30px_20px]">
+
+            <div class="mb-5 flex items-center gap-3 min-[701px]:mb-[65px]">
+                <span class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-xl bg-[#8b7cff] text-[23px] font-bold">
+                    ₿
+                </span>
+
+                <h2 class="text-[23px] font-bold tracking-[-1px]">
+                    Marketly<span class="text-[#8b7cff]">.</span>
+                </h2>
+            </div>
+
+            <div class="flex items-center gap-2 min-[701px]:block">
+
+                <p class="mb-[18px] hidden text-[11px] tracking-[2px] text-[#8992a3] min-[701px]:block">
+                    MENU
+                </p>
+
+                <button
+                    class="nav-link active mb-0 w-auto cursor-pointer rounded-[10px] border-0 bg-transparent p-[10px_14px] text-left text-[#8992a3] transition min-[701px]:mb-2.5 min-[701px]:w-full min-[701px]:p-3.5"
+                    id="overviewBtn"
+                >
+                    <span class="mr-3">▦</span>
+                    Overview
+                </button>
+
+                <button
+                    class="nav-link mb-0 w-auto cursor-pointer rounded-[10px] border-0 bg-transparent p-[10px_14px] text-left text-[#8992a3] transition min-[701px]:mb-2.5 min-[701px]:w-full min-[701px]:p-3.5"
+                    id="watchlistBtn"
+                >
+                    <span class="mr-3">☆</span>
+                    Watchlist
+                </button>
+
+            </div>
+
+            <div class="mt-auto hidden items-center gap-[9px] border-t border-[#252c38] pt-5 text-[11px] text-[#8992a3] min-[701px]:flex">
+                <div class="h-2 w-2 rounded-full bg-[#19c784]"></div>
+                <span>Market data powered by CoinGecko</span>
+            </div>
+
+        </aside>
+
+
+        <main class="min-w-0 flex-1 p-[25px_16px] min-[701px]:p-[30px_25px] min-[1001px]:p-[35px_45px]">
+
+            <header class="mb-[30px] flex items-center justify-between gap-4 min-[701px]:mb-[45px]">
+
+                <div>
+                    <p class="mb-[9px] text-[11px] tracking-[2px] text-[#8992a3]">
+                        WELCOME BACK
+                    </p>
+
+                    <h1 class="text-[23px] font-bold tracking-[-1px] min-[701px]:text-[29px] max-[380px]:text-[19px]">
+                        Crypto Dashboard
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-[10px] min-[701px]:gap-[22px]">
+
+                    <span class="flex items-center gap-[9px] text-[11px] text-[#19c784] min-[701px]:text-[13px] max-[380px]:hidden">
+                        <span class="h-2 w-2 rounded-full bg-[#19c784]"></span>
+                        Live Market
+                    </span>
+
+                    <div class="grid h-10 w-10 place-items-center rounded-full border border-[#8b7cff] bg-[#29263e] font-bold">
+                        M
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="mb-[45px]">
+
+                <div class="mb-[22px] flex items-center justify-between gap-3">
+
+                    <div>
+                        <h2 class="mb-2 text-[18px] font-bold min-[701px]:text-[20px]">
+                            Market Overview
+                        </h2>
+
+                        <p class="text-[13px] text-[#8992a3]">
+                            Track the latest cryptocurrency market trends.
+                        </p>
+                    </div>
+
+                    <button
+                        class="cursor-pointer rounded-[9px] border border-[#8b7cff]/30 bg-[#8b7cff]/15 px-[17px] py-[11px] text-[#8b7cff] transition hover:bg-[#8b7cff] hover:text-white"
+                        id="refreshBtn"
+                    >
+                        ↻ <span>Refresh</span>
+                    </button>
+
+                </div>
+
+
+                <div class="grid grid-cols-1 gap-3 min-[701px]:grid-cols-3 min-[701px]:gap-5">
+
+                    <div class="rounded-[13px] border border-[#252c38] bg-[#151a24] p-[19px] transition hover:-translate-y-[3px] hover:border-[#8b7cff] min-[701px]:p-6">
+                        <p class="mb-[15px] text-[13px] text-[#8992a3]">
+                            Tracked Coins
+                        </p>
+
+                        <h2 class="mb-[10px] text-[29px] font-bold" id="coinCount">
+                            --
+                        </h2>
+
+                        <span class="text-[12px] text-[#8992a3]">
+                            Top 20 cryptocurrencies
+                        </span>
+                    </div>
+
+
+                    <div class="rounded-[13px] border border-[#252c38] bg-[#151a24] p-[19px] transition hover:-translate-y-[3px] hover:border-[#8b7cff] min-[701px]:p-6">
+                        <p class="mb-[15px] text-[13px] text-[#8992a3]">
+                            Market Status
+                        </p>
+
+                        <h2 class="market-status mb-[10px] text-[29px] font-bold text-[#19c784]">
+                            Live
+                        </h2>
+
+                        <span class="text-[12px] text-[#8992a3]">
+                            Real-time market data
+                        </span>
+                    </div>
+
+
+                    <div class="rounded-[13px] border border-[#252c38] bg-[#151a24] p-[19px] transition hover:-translate-y-[3px] hover:border-[#8b7cff] min-[701px]:p-6">
+                        <p class="mb-[15px] text-[13px] text-[#8992a3]">
+                            My Watchlist
+                        </p>
+
+                        <h2 class="mb-[10px] text-[29px] font-bold" id="watchlistCount">
+                            0
+                        </h2>
+
+                        <span class="text-[12px] text-[#8992a3]">
+                            Saved cryptocurrencies
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="mb-[35px]">
+
+                <div class="mb-[22px] flex items-center justify-between">
+
+                    <div>
+                        <h2 class="mb-2 text-[18px] font-bold min-[701px]:text-[20px]" id="listTitle">
+                            Top Cryptocurrencies
+                        </h2>
+
+                        <p class="text-[13px] text-[#8992a3]">
+                            Explore and track your favorite coins.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="mb-5 flex flex-col gap-[15px] min-[701px]:flex-row">
+
+                    <div class="flex min-h-[46px] min-w-0 flex-1 items-center gap-3 rounded-[9px] border border-[#252c38] bg-[#151a24] px-[15px]">
+
+                        <span class="text-[22px] text-[#8992a3]">
+                            ⌕
+                        </span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search cryptocurrency..."
+                            autocomplete="off"
+                            class="min-w-0 flex-1 border-0 bg-transparent py-[14px] text-[#f1f3f8] outline-none placeholder:text-[#8992a3]"
+                        >
+
+                    </div>
+
+
+                    <select
+                        id="sortSelect"
+                        class="min-h-[46px] cursor-pointer rounded-[9px] border border-[#252c38] bg-[#151a24] px-[14px] text-[#f1f3f8] outline-none"
+                    >
+                        <option value="market_cap_desc">Market Cap: High to Low</option>
+                        <option value="market_cap_asc">Market Cap: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="change_desc">24h Change: High to Low</option>
+                        <option value="change_asc">24h Change: Low to High</option>
+                    </select>
+
+                </div>
+
+
+                <div class="overflow-x-auto rounded-[13px] border border-[#252c38] bg-[#151a24]">
+
+                    <table class="w-full min-w-[680px] border-collapse text-left">
+
+                        <thead class="bg-[#191f2b]">
+                            <tr>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">#</th>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">Asset</th>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">Price</th>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">24h Change</th>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">Market Cap</th>
+                                <th class="px-5 py-[19px] text-[12px] font-medium text-[#8992a3]">Watchlist</th>
+                            </tr>
+                        </thead>
+
+                        <tbody
+                            id="coinTableBody"
+                            class="[&_td]:border-t [&_td]:border-[#252c38] [&_td]:px-5 [&_td]:py-[19px] [&_td]:text-[13px] [&_tr]:transition [&_tr:hover]:bg-[#8b7cff]/[0.06]"
+                        >
+                        </tbody>
+
+                    </table>
+
+
+                    <div id="loadingState" class="px-[15px] py-[45px] text-center text-[#8992a3]">
+
+                        <div class="mx-auto mb-[15px] h-[30px] w-[30px] animate-spin rounded-full border-[3px] border-[#252c38] border-t-[#8b7cff]"></div>
+
+                        <p>Loading market data...</p>
+
+                    </div>
+
+
+                    <div id="errorState" class="hidden px-[15px] py-[45px] text-center text-[#8992a3]">
+
+                        <h3 class="mb-[10px] text-[#f1f3f8]">
+                            Something went wrong
+                        </h3>
+
+                        <p id="errorMessage" class="text-[13px]">
+                            Unable to load market data.
+                        </p>
+
+                        <button
+                            id="retryBtn"
+                            class="mt-[15px] cursor-pointer rounded-[7px] border-0 bg-[#8b7cff] px-5 py-[10px] text-white"
+                        >
+                            Try Again
+                        </button>
+
+                    </div>
+
+
+                    <div id="emptyState" class="hidden px-[15px] py-[45px] text-center text-[#8992a3]">
+
+                        <h3 class="mb-[10px] text-[#f1f3f8]">
+                            No results found
+                        </h3>
+
+                        <p class="text-[13px]">
+                            Try searching for another cryptocurrency.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="border-t border-[#252c38] py-[22px] text-[12px] text-[#8992a3]">
+                <p>© 2026 Marketly. Built with Vanilla JavaScript.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <div
+        id="coinModal"
+        class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/75 p-5"
+    >
+
+        <div class="relative max-h-[85vh] w-full max-w-[650px] overflow-y-auto rounded-2xl bg-[#171d2b] p-[22px_16px] text-white min-[501px]:p-7">
+
+            <button
+                id="closeModal"
+                class="absolute right-[18px] top-3 cursor-pointer border-0 bg-transparent text-[30px] text-white"
+            >
+                &times;
+            </button>
+
+
+            <div id="detailLoading" class="hidden p-[30px] text-center text-[#aab3c5]">
+                Loading coin details...
+            </div>
+
+            <div id="detailError" class="hidden p-[30px] text-center text-[#aab3c5]">
+                Unable to load coin details.
+            </div>
+
+
+            <div id="coinDetailContent" class="hidden">
+
+                <div class="mb-5 flex items-center gap-[15px]">
+
+                    <img
+                        id="detailImage"
+                        src=""
+                        alt="Coin"
+                        class="h-[55px] w-[55px]"
+                    >
+
+                    <div>
+                        <h2 id="detailName" class="my-1 text-xl font-bold"></h2>
+                        <p id="detailSymbol" class="my-1 text-[#aab3c5]"></p>
+                    </div>
+
+                </div>
+
+
+                <h2 id="detailPrice" class="mb-[5px] text-[28px] font-bold"></h2>
+
+                <p id="detailChange"></p>
+
+
+               
+                <div class="my-[25px] rounded-xl border border-[#2b3045] bg-[#171b2b] p-[18px]">
+
+                    <h3 class="mb-[18px] text-base font-bold text-white">
+                        Price History (Last 7 Days)
+                    </h3>
+
+
+                    <div class="mb-[18px] flex gap-[6px] min-[401px]:gap-[10px]">
+
+                        <button class="chart-range active flex-1 cursor-pointer rounded-[7px] border border-[#343a50] bg-[#202538] px-[5px] py-2 text-[12px] font-semibold text-[#9ca3af] transition min-[401px]:px-4" data-days="1">
+                            24H
+                        </button>
+
+                        <button class="chart-range flex-1 cursor-pointer rounded-[7px] border border-[#343a50] bg-[#202538] px-[5px] py-2 text-[12px] font-semibold text-[#9ca3af] transition min-[401px]:px-4" data-days="7">
+                            7D
+                        </button>
+
+                        <button class="chart-range flex-1 cursor-pointer rounded-[7px] border border-[#343a50] bg-[#202538] px-[5px] py-2 text-[12px] font-semibold text-[#9ca3af] transition min-[401px]:px-4" data-days="30">
+                            30D
+                        </button>
+
+                        <button class="chart-range flex-1 cursor-pointer rounded-[7px] border border-[#343a50] bg-[#202538] px-[5px] py-2 text-[12px] font-semibold text-[#9ca3af] transition min-[401px]:px-4" data-days="365">
+                            1Y
+                        </button>
+
+                    </div>
+
+
+                    <canvas
+                        id="priceChart"
+                        class="block h-[250px] w-full"
+                    ></canvas>
+
+
+                   
+                    <div class="mt-5 grid grid-cols-1 gap-3 min-[601px]:grid-cols-3">
+
+                        <div class="flex flex-col gap-2 rounded-[10px] bg-[#202538] p-[14px]">
+                            <span class="text-[12px] text-[#9ca3af]">
+                                Starting Price
+                            </span>
+
+                            <strong id="startPrice" class="text-[15px] text-white">
+                                --
+                            </strong>
+                        </div>
+
+
+                        <div class="flex flex-col gap-2 rounded-[10px] bg-[#202538] p-[14px]">
+                            <span class="text-[12px] text-[#9ca3af]">
+                                Current Price
+                            </span>
+
+                            <strong id="currentPrice" class="text-[15px] text-white">
+                                --
+                            </strong>
+                        </div>
+
+
+                        <div class="flex flex-col gap-2 rounded-[10px] bg-[#202538] p-[14px]">
+                            <span class="text-[12px] text-[#9ca3af]" id="chartChangeLabel">
+                                7-Day Change
+                            </span>
+
+                            <strong id="sevenDayChange" class="text-[15px] text-white">
+                                --
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                
+                <h3 class="mb-3 text-lg font-bold">
+                    About
+                </h3>
+
+                <p
+                    id="detailDescription"
+                    class="mb-[25px] max-h-[150px] overflow-y-auto leading-[1.7] text-[#aab3c5]"
+                ></p>
+
+                <div class="grid grid-cols-1 gap-[15px] min-[501px]:grid-cols-2">
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">Market Cap</span>
+                        <strong id="detailMarketCap" class="break-words text-sm"></strong>
+                    </div>
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">24h Volume</span>
+                        <strong id="detailVolume" class="break-words text-sm"></strong>
+                    </div>
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">24h High</span>
+                        <strong id="detailHigh" class="break-words text-sm"></strong>
+                    </div>
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">24h Low</span>
+                        <strong id="detailLow" class="break-words text-sm"></strong>
+                    </div>
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">Circulating Supply</span>
+                        <strong id="detailCirculating" class="break-words text-sm"></strong>
+                    </div>
+
+                    <div class="rounded-[10px] bg-[#222a3b] p-[15px]">
+                        <span class="mb-2 block text-[13px] text-[#aab3c5]">Total Supply</span>
+                        <strong id="detailTotalSupply" class="break-words text-sm"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
